@@ -1,0 +1,56 @@
+/* A quiet voyage across the page; all motion follows ordinary browser scrolling. */
+#progress{height:27px;width:100%;background:transparent;pointer-events:none;z-index:60;overflow:hidden;color:#71b5ac}
+.voyage-wave{position:absolute;width:100%;height:9px;bottom:0;opacity:.6}
+.voyage-wave path{stroke:currentColor;stroke-width:1;fill:none}
+#voyageFill{position:absolute;bottom:0;left:0;width:100%;height:2px;background:currentColor;transform-origin:left;transform:scaleX(0)}
+#voyageBoat{position:absolute;top:0;left:0;width:29px;height:27px;will-change:transform;filter:drop-shadow(0 1px 3px #09232d35)}
+#voyageBoat .sail{fill:#f7e5c8;stroke:#608d8a;stroke-width:.65}#voyageBoat .hull{fill:#68b0a6}
+.hero h1{margin-bottom:0}.cn-name{font:italic 24px/1.3 var(--serif);letter-spacing:.025em;margin:6px 0 30px;color:#bad7d3}
+.orbit-label{color:#e9fff7;border:1px solid #b1ded0a8;background:#123947e6;box-shadow:0 10px 35px #05192338;isolation:isolate}
+html[data-theme="day"] .orbit-label{color:#104e51;border-color:#448e84;background:#f0fcf6f2;box-shadow:0 8px 32px #224e4626,inset 0 0 0 5px #dbeee5}
+html[data-theme="day"] .orbit-label small{color:#266665}
+html[data-theme="day"] .hero .position,html[data-theme="day"] .hero-notes,html[data-theme="day"] .dive{color:#476c72}
+html[data-theme="day"] nav a:hover{color:#176a69}
+html[data-theme="day"] #progress{color:#246c67}
+.privacy-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:25px 0 18px}
+.privacy-policy{font-size:11px;color:var(--accent);text-decoration:underline}#privacyExtra{margin-top:18px}
+#lifeGallery{position:relative;margin-top:55px;isolation:isolate}
+.count-up{position:relative;display:inline-grid;grid-template-columns:1fr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count-up::after{content:attr(data-count-width);visibility:hidden;grid-area:1/1}
+.count-visual{grid-area:1/1}
+.count-spoken{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.research-v2 .count-up>.count-visual,.research-v2 .count-up>.count-spoken{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+.rx-home-total{font-style:normal}
+.rx-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.rx-demo-cta{font-size:11px;padding:9px 14px;background:#25625e;color:#fff;min-height:40px}
+.rx-demo-cta:hover{background:#174947;color:#fff}
+.care-scene{margin:25px 0 0;max-width:490px;overflow:hidden;border:1px solid #c8d7cd;border-radius:8px;background:#e8eee6}
+.care-scene-media{position:relative}
+.care-scene img{display:block;width:100%;height:auto}
+.care-scene figcaption{display:block;margin:0;padding:10px 14px;border-top:1px solid #c8d7cd;color:#376b64;font-size:11px;line-height:1.4;letter-spacing:.06em}
+.care-sensor-glow{position:absolute;left:79.6%;top:9%;width:4.5%;max-width:20px;aspect-ratio:1;border:1px solid #c6f5bd;border-radius:50%;box-shadow:0 0 4px #43866a55;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.25);animation:care-sensor-pulse 4.6s ease-out infinite paused}
+.care-scene.is-in-view .care-sensor-glow{animation-play-state:running}
+@keyframes care-sensor-pulse{0%,16%{opacity:0;transform:translate(-50%,-50%) scale(.25)}22%{opacity:.72}56%,100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.care-sensor-glow{animation:none;opacity:0}}
+@media(max-width:680px){.care-scene{margin-top:18px}}
+@media print{.care-scene{max-width:310px;break-inside:avoid}.care-sensor-glow{display:none}}
+.challenge-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+.challenge-scale>div{min-width:0}.challenge-scale b{display:block;color:var(--accent);font:clamp(24px,3vw,35px)/1.2 var(--serif)}
+.challenge-scale small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:4px}
+/* Keep entry names ahead of their dates across honours and experience. */
+.honor h3{margin:0 22px 6px 0}.honor .year{display:block;margin-bottom:10px;font-variant-numeric:tabular-nums}
+#moreAwards .award-title{display:block;color:var(--ink)}
+#moreAwards .entry-date{display:block;margin-top:4px;color:var(--accent);font-size:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#moreAwards .entry-date-inline{display:inline;margin:0}
+.timeline h3{margin:0 0 4px}.timeline time{display:block;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.timeline-institution{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.teaching p{grid-template-columns:minmax(0,1fr);gap:3px}
+.teaching time{grid-row:auto;font-variant-numeric:tabular-nums}
+@media print{.count-visual,.count-up::after{display:none}.count-spoken{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none}}
+@media(max-width:680px){#lifeGallery{margin-top:35px}.hero h1{font-size:61px}.cn-name{font-size:23px}.orbit-label{right:-24px}footer #privacy{padding:0}}
+@media print{#progress,#lifeGallery,.research-demo,.cohort-stats,.hk-visual{display:none!important}}
+/* Anti-crawler honeypot (visually offscreen & unreachable to humans) and personal photo drag protection. */
+.sr-trap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+html[data-framed="blocked"] body{visibility:hidden!important}
+.portrait img,#lifeGallery img{-webkit-user-drag:none;user-select:none}
+.sec-report-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}

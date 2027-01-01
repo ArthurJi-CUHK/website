@@ -1,0 +1,74 @@
+# Anti-AI Training, Anti-Scraping & Crawler Access Policy
+# W3C TDM Reservation Opt-Out: https://arthurji-cuhk.github.io/website/.well-known/tdmrep.json
+
+# --- Block AI / LLM Training & Retrieval Crawlers ---
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: Omgili
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Timpibot
+User-agent: Webzio-Extended
+User-agent: ICC-Crawler
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: DeepSeekBot
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: PanguBot
+User-agent: PetalBot
+User-agent: Brightbot
+User-agent: Kangaroo Bot
+User-agent: Barkrowler
+Disallow: /
+
+# --- Block Bulk Scrapers, SEO Harvesters & Automated Archivers ---
+User-agent: Scrapy
+User-agent: DataForSeoBot
+User-agent: SemrushBot
+User-agent: AhrefsBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: Seekport
+User-agent: ia_archiver
+User-agent: archive.org_bot
+User-agent: Baiduspider
+User-agent: Sogou
+User-agent: 360Spider
+User-agent: YisouSpider
+User-agent: YandexBot
+Disallow: /
+
+# --- Standard Search Indexing (Text Discoverability Only; Images & Archiving Opted Out via Meta) ---
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /trap/
+Crawl-delay: 10
+
+User-agent: *
+Allow: /
+Disallow: /trap/
+Crawl-delay: 15
+
+Sitemap: https://arthurji-cuhk.github.io/website/sitemap.xml
